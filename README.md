@@ -33,6 +33,10 @@ The repository participates in the unified Chimera crypto solution across Java, 
 - High-concurrency runtime and trusted Ed25519 node federation.
 - C8192/R8192 semantic and conformance metadata.
 
+## Keygen Lab browser GUI
+
+A responsive standalone Web Crypto interface is available in [web/javascript](web/javascript/). It generates 128/192/256/512-bit random byte values locally for development fixtures and test tokens, with copy/clear controls. It does not manage wallet secrets or recover private keys. Open `web/javascript/index.html` through HTTPS or localhost.
+
 ## Build
 
 ```bash

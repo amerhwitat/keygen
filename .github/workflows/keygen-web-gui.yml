@@ -1,0 +1,31 @@
+name: Keygen web GUI
+on:
+  push:
+    branches: ["feat/**"]
+    paths: ["web/javascript/**", ".github/workflows/keygen-web-gui.yml"]
+  pull_request:
+    paths: ["web/javascript/**", ".github/workflows/keygen-web-gui.yml"]
+permissions:
+  contents: read
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check browser module syntax
+        run: node --check web/javascript/app.js
+      - name: Test browser GUI contract
+        run: node --test web/javascript/app.test.mjs
+      - name: Validate HTML entry point
+        run: python3 -c "from html.parser import HTMLParser; from pathlib import Path; p=HTMLParser(); p.feed(Path('web/javascript/index.html').read_text()); print('HTML parsed')"
+      - name: Package standalone browser GUI
+        run: cd web && zip -r ../keygen-web-gui.zip javascript
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keygen-web-gui
+          path: keygen-web-gui.zip
+          if-no-files-found: error
+          retention-days: 30

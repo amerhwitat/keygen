@@ -17,6 +17,8 @@ jobs:
           node-version: "22"
       - name: Check browser module syntax
         run: node --check web/javascript/app.js
+      - name: Test browser GUI contract
+        run: node --test web/javascript/app.test.mjs
       - name: Validate HTML entry point
         run: python3 -c "from html.parser import HTMLParser; from pathlib import Path; p=HTMLParser(); p.feed(Path('web/javascript/index.html').read_text()); print('HTML parsed')"
       - name: Package standalone browser GUI
